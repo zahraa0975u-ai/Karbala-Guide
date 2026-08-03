@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>القسم</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../style.css">
+
+<script src="../places.js"></script>
+
+<style>
+
+.back{
+
+display:inline-block;
+
+margin-bottom:25px;
+
+font-size:20px;
+
+text-decoration:none;
+
+color:#5d4037;
+
+font-weight:bold;
+
+}
+
+.back:hover{
+
+color:#b08d57;
+
+}
+
+.place{
+
+background:white;
+
+padding:18px;
+
+margin-bottom:15px;
+
+border-radius:15px;
+
+font-size:20px;
+
+font-weight:bold;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.place:hover{
+
+background:#8d6e63;
+
+
+color:white;
+
+transform:translateY(-3px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="../index.html" class="back">← الرجوع</a>
+
+<header>
+
+<h1 id="title"></h1>
+
+<p>اختر المكان الذي تبحث عنه</p>
+
+</header>
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="ابحث..."
+>
+
+</div>
+
+<div id="placesList">
+
+</div>
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const category = params.get("category");
+
+const title = document.getElementById("title");
+
+const placesList = document.getElementById("placesList");
+
+const search = document.getElementById("search");
+
+if (places[category]) {
+
+title.textContent = places[category].title;
+
+function showPlaces(text = "") {
+
+placesList.innerHTML = "";
+
+places[category].items.forEach(place => {
+
+if (place.includes(text)) {
+
+const div = document.createElement("div");
+
+div.className = "place";
+
+div.textContent = place;
+
+placesList.appendChild(div);
+
+}
+
+});
+
+}
+
+showPlaces();
+
+search.addEventListener("input", function () {
+
+showPlaces(this.value);
+
+});
+
+} else {
+
+title.textContent = "القسم غير موجود";
+
+}
+
+</script>
+</div>
+
+</body>
+
+</html>
